@@ -81,7 +81,12 @@ runs:
         if [ "$EXT" = "tar.gz" ]; then
           tar -xzf "${SC_DIR}/${ASSET}" -C "${SC_DIR}"
         else
-          unzip -q "${SC_DIR}/${ASSET}" -d "${SC_DIR}"
+          # Windows runners stopped shipping unzip in Git Bash (image 20261207);
+          # Expand-Archive is part of every Windows PowerShell install.
+          ZIP_W=$(cygpath -w "${SC_DIR}/${ASSET}")
+          DEST_W=$(cygpath -w "${SC_DIR}")
+          powershell.exe -NoProfile -NonInteractive -Command \
+            "\$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath '${ZIP_W}' -DestinationPath '${DEST_W}' -Force"
         fi
 
         BINEXT=""

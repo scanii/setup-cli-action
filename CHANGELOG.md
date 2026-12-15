@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 — 2026-12-15
+
+- Fix: extract the Windows archive with PowerShell's `Expand-Archive` instead of `unzip`.
+  GitHub's `windows-latest` image `20261207` no longer ships `unzip` in Git Bash, so the
+  install step failed on every Windows job (#5).
+
 ## 1.0.3 — 2026-04-29
 
 - Fix: detach `sc server` from the parent shell on Windows. MSYS2 bash does not properly
